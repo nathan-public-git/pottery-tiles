@@ -11,7 +11,7 @@ console.log('Passed: 60 records, exact standard matrix, experiment counts, 10 bl
 const published=JSON.parse(fs.readFileSync('collection.json','utf8'));
 const validateSource=source.slice(source.indexOf('function validate(d)'),source.indexOf("$('#importFile').onchange"));
 vm.runInNewContext(validateSource+';validate(input)',{input:published});
-assert.equal(published.tiles.filter(t=>t.photos.length).length,51);
+assert.equal(published.tiles.filter(t=>t.photos.length).length,52);
 for(let i=0;i<48;i++){const p=published.tiles[i].photos[0];assert.equal(p.id,i<45?`series-${Math.floor(i/15)+1}-tile-${i+1}`:`overlap-tile-${i+1}`);assert(fs.existsSync(p.original));assert(p.crop.x+p.crop.w<=1);assert(p.crop.y+p.crop.h<=1)}
 const pink=published.tiles.find(t=>t.id===49);
 assert.equal(pink.method,'Underglaze test');
@@ -23,5 +23,9 @@ const blend50=published.tiles.find(t=>t.id===50);
 assert.equal(blend50.method,'Glaze blend');
 assert.match(blend50.notes,/60% red glaze \/ 40% white glaze/);
 assert(fs.existsSync(blend50.photos[0].original));
-assert(published.tiles.slice(50).filter(t=>t.id!==53).every(t=>t.photos.length===0&&t.method==='Unassigned'));
-console.log('Passed: 51 photographed tiles; 9 reserved tiles.');
+const blend54=published.tiles.find(t=>t.id===54);
+assert.equal(blend54.method,'Glaze blend');
+assert.match(blend54.notes,/90% red glaze \/ 10% white glaze/);
+assert(fs.existsSync(blend54.photos[0].original));
+assert(published.tiles.slice(50).filter(t=>![53,54].includes(t.id)).every(t=>t.photos.length===0&&t.method==='Unassigned'));
+console.log('Passed: 52 photographed tiles; 8 reserved tiles.');

@@ -1680,16 +1680,35 @@
     {
       "id": 54,
       "series": 0,
-      "glazes": [],
-      "method": "Unassigned",
+      "glazes": [
+        "Red",
+        "White"
+      ],
+      "method": "Glaze blend",
       "firingId": "",
-      "notes": "",
+      "notes": "90% red glaze / 10% white glaze, mixed before application.",
       "layerOrder": "",
       "visibility": "Not evaluated",
       "colourChange": "Not evaluated",
       "surface": "",
       "rating": "Not evaluated",
-      "photos": []
+      "photos": [
+        {
+          "id": "blend-tile-54",
+          "name": "image-1797959713552.jpg",
+          "original": "media/tile-54-original.jpg",
+          "thumbnail": "media/tile-54-original.jpg",
+          "caption": "Tile 54: 90% red glaze / 10% white glaze.",
+          "type": "complete tile",
+          "crop": {
+            "x": 0.215625,
+            "y": 0.2828125,
+            "w": 0.421875,
+            "h": 0.34765625,
+            "aspect": 0.9101123595505618
+          }
+        }
+      ]
     },
     {
       "id": 55,
